@@ -1,1 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Duka - For Revenge (Lyric Animation)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .bg-ambient {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+            z-index: -1;
+            opacity: 0.85;
+        }
+
+        #lyric-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .lyric-group {
+            position: absolute;
+            display: flex;
+            gap: 12px;
+            opacity: 1;
+            transition: opacity 0.6s ease;
+        }
+
+        /* Tengah: Horizontal */
+        .pos-center {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            max-width: 80%;
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* Kiri: Vertikal ke bawah */
+        .pos-left {
+            left: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Kanan: Vertikal ke bawah */
+        .pos-right {
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Efek Kata Blur & Fade */
+        .word {
+            display: inline-block;
+            opacity: 0;
+            filter: blur(18px);
+            transform: scale(0.95) translateY(10px);
+            transition: opacity 0.5s ease-out, filter 0.5s ease-out, transform 0.5s ease-out;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .word.active {
+            opacity: 1;
+            filter: blur(0px);
+            transform: scale(1) translateY(0px);
+        }
+
+        .word.fade-out {
+            opacity: 0;
+            filter: blur(12px);
+            transform: scale(1.05);
+            transition: opacity 0.8s ease-in, filter 0.8s ease-in, transform 0.8s ease-in;
+        }
+
+        /* Overlay Awal (Pasti bisa diklik) */
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.94);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            transition: opacity 0.8s ease;
+            user-select: none;
+        }
+
+        #start-overlay h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.6rem;
+            letter-spacing: 8px;
+            margin-bottom: 12px;
+        }
+
+        #start-overlay p {
+            font-size: 0.95rem;
+            color: #aaa;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        #progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.5);
+            width: 0%;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ambient"></div>
+    <div id="lyric-stage"></div>
+    <div id="progress-bar"></div>
+
+    <div id="start-overlay">
+        <h1>MUSEUM DUKA</h1>
+        <p>Klik di mana saja untuk memulai</p>
+    </div>
+
+    <!-- Nama file MP3 disesuaikan langsung dengan file kamu -->
+    <audio id="bg-audio" preload="auto">
+        <source src="for Revenge, YB, Tepe - Museum Duka (Official Music Video).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const stage = document.getElementById('lyric-stage');
+        const overlay = document.getElementById('start-overlay');
+        const progressBar = document.getElementById('progress-bar');
+
+        const lyricsData = [
+            { pos: "left", start: 23.0, end: 26.8, words: [
+                { t: 23.0, text: "Di" }, { t: 23.4, text: "tengah" }, { t: 24.5, text: "riuh" }
+            ]},
+            { pos: "right", start: 26.9, end: 33.0, words: [
+                { t: 27.0, text: "Di" }, { t: 27.4, text: "sela" }, { t: 28.1, text: "gegap" }, 
+                { t: 28.9, text: "gempita" }, { t: 30.1, text: "yang" }, { t: 30.8, text: "beradu" }
+            ]},
+            { pos: "center", start: 33.5, end: 41.5, words: [
+                { t: 33.6, text: "Dan" }, { t: 34.2, text: "ingar" }, { t: 35.1, text: "bingar" }, 
+                { t: 36.2, text: "yang" }, { t: 36.8, text: "tak" }, { t: 37.3, text: "lekas" }, 
+                { t: 38.4, text: "meredup" }
+            ]},
+            { pos: "left", start: 42.0, end: 45.2, words: [
+                { t: 42.1, text: "Terulang" }, { t: 43.3, text: "lagi" }
+            ]},
+            { pos: "right", start: 45.4, end: 48.8, words: [
+                { t: 45.5, text: "Kudengar" }, { t: 46.8, text: "lagi" }
+            ]},
+            { pos: "center", start: 49.0, end: 56.5, words: [
+                { t: 49.1, text: "Nama" }, { t: 49.8, text: "yang" }, { t: 50.4, text: "kuyakini" }, 
+                { t: 52.0, text: "menunggu" }
+            ]},
+            { pos: "left", start: 57.0, end: 61.5, words: [
+                { t: 57.1, text: "Meski" }, { t: 57.8, text: "takkan" }, { t: 58.6, text: "terjawab" }
+            ]},
+            { pos: "right", start: 61.8, end: 66.2, words: [
+                { t: 61.9, text: "Kalimat" }, { t: 62.7, text: "yang" }, { t: 63.2, text: "belum" }, 
+                { t: 64.0, text: "lengkap" }
+            ]},
+            { pos: "center", start: 66.5, end: 70.5, words: [
+                { t: 66.6, text: "Ini" }, { t: 67.2, text: "terlalu" }, { t: 68.1, text: "cepat" }
+            ]},
+            { pos: "center", start: 70.8, end: 76.5, words: [
+                { t: 70.9, text: "Aku" }, { t: 71.6, text: "tak" }, { t: 72.1, text: "pernah" }, 
+                { t: 73.1, text: "siap" }
+            ]},
+            // REFF 1
+            { pos: "center", start: 77.5, end: 84.0, words: [
+                { t: 77.6, text: "Jika" }, { t: 78.3, text: "tak" }, { t: 78.9, text: "bisa" }, 
+                { t: 79.8, text: "mati" }
+            ]},
+            { pos: "left", start: 84.2, end: 90.0, words: [
+                { t: 84.3, text: "Tetap" }, { t: 85.1, text: "duka" }, { t: 85.9, text: "yang" }, 
+                { t: 86.4, text: "akan" }, { t: 87.2, text: "kupilih" }
+            ]},
+            { pos: "right", start: 90.2, end: 96.5, words: [
+                { t: 90.3, text: "Jika" }, { t: 91.1, text: "hidup" }, { t: 92.0, text: "tersangkal" }, 
+                { t: 93.4, text: "mati" }
+            ]},
+            { pos: "center", start: 96.8, end: 105.0, words: [
+                { t: 96.9, text: "Rumah" }, { t: 97.6, text: "mana" }, { t: 98.4, text: "yang" }, 
+                { t: 99.0, text: "harus" }, { t: 99.8, text: "kutempati" }, { t: 101.5, text: "lagi?" }
+            ]},
+            // VERSE 2
+            { pos: "left", start: 118.0, end: 123.5, words: [
+                { t: 118.1, text: "Katanya" }, { t: 119.0, text: "waktu" }, { t: 119.8, text: "kan" }, 
+                { t: 120.3, text: "menyembuhkan" }
+            ]},
+            { pos: "right", start: 123.8, end: 130.5, words: [
+                { t: 123.9, text: "Dan" }, { t: 124.5, text: "tak" }, { t: 125.0, text: "ada" }, 
+                { t: 125.6, text: "yang" }, { t: 126.1, text: "sukar" }, { t: 127.0, text: "di" }, 
+                { t: 127.5, text: "luar" }, { t: 128.2, text: "batasan" }
+            ]},
+            { pos: "center", start: 131.0, end: 135.5, words: [
+                { t: 131.1, text: "Ini" }, { t: 131.8, text: "terlalu" }, { t: 132.8, text: "cepat" }
+            ]},
+            { pos: "center", start: 135.8, end: 141.5, words: [
+                { t: 135.9, text: "Aku" }, { t: 136.6, text: "takkan" }, { t: 137.4, text: "pernah" }, 
+                { t: 138.4, text: "siap" }
+            ]},
+            // REFF 2
+            { pos: "center", start: 142.0, end: 148.0, words: [
+                { t: 142.1, text: "Jika" }, { t: 142.8, text: "tak" }, { t: 143.4, text: "bisa" }, 
+                { t: 144.3, text: "mati" }
+            ]},
+            { pos: "left", start: 148.2, end: 154.0, words: [
+                { t: 148.3, text: "Tetap" }, { t: 149.1, text: "duka" }, { t: 149.9, text: "yang" }, 
+                { t: 150.4, text: "akan" }, { t: 151.2, text: "kupilih" }
+            ]},
+            { pos: "right", start: 154.2, end: 160.5, words: [
+                { t: 154.3, text: "Jika" }, { t: 155.1, text: "hidup" }, { t: 156.0, text: "tersangkal" }, 
+                { t: 157.4, text: "mati" }
+            ]},
+            { pos: "center", start: 160.8, end: 166.5, words: [
+                { t: 160.9, text: "Rumah" }, { t: 161.6, text: "mana" }, { t: 162.4, text: "yang" }, 
+                { t: 163.0, text: "harus" }, { t: 163.8, text: "kutempati?" }
+            ]},
+            // BRIDGE
+            { pos: "left", start: 167.0, end: 170.5, words: [
+                { t: 167.1, text: "Jika" }, { t: 167.8, text: "tak" }, { t: 168.4, text: "bisa" }
+            ]},
+            { pos: "right", start: 170.8, end: 174.5, words: [
+                { t: 170.9, text: "Mungkin" }, { t: 171.7, text: "tak" }, { t: 172.3, text: "bisa" }
+            ]},
+            { pos: "center", start: 174.8, end: 185.0, words: [
+                { t: 174.9, text: "Kan" }, { t: 175.6, text: "kujalani" }, { t: 176.8, text: "dengan" }, 
+                { t: 177.9, text: "jiwa" }, { t: 179.4, text: "yang" }, { t: 180.5, text: "mati" }
+            ]},
+            { pos: "left", start: 186.0, end: 193.0, words: [
+                { t: 186.1, text: "Bergegas" }, { t: 187.8, text: "kukembali" }
+            ]},
+            { pos: "right", start: 193.5, end: 201.0, words: [
+                { t: 193.6, text: "Pusara" }, { t: 195.2, text: "yang" }, { t: 196.2, text: "kau" }, 
+                { t: 197.4, text: "huni" }
+            ]},
+            // OUTRO REFF
+            { pos: "center", start: 202.0, end: 208.5, words: [
+                { t: 202.1, text: "Jika" }, { t: 202.9, text: "tak" }, { t: 203.6, text: "bisa" }, 
+                { t: 204.6, text: "mati" }
+            ]},
+            { pos: "left", start: 208.8, end: 215.0, words: [
+                { t: 208.9, text: "Tetap" }, { t: 209.7, text: "duka" }, { t: 210.5, text: "yang" }, 
+                { t: 211.1, text: "akan" }, { t: 212.0, text: "kupilih" }
+            ]},
+            { pos: "right", start: 215.2, end: 221.5, words: [
+                { t: 215.3, text: "Jika" }, { t: 216.1, text: "hidup" }, { t: 217.0, text: "tersangkal" }, 
+                { t: 218.4, text: "mati" }
+            ]},
+            { pos: "center", start: 221.8, end: 233.0, words: [
+                { t: 221.9, text: "Rumah" }, { t: 222.7, text: "mana" }, { t: 223.5, text: "yang" }, 
+                { t: 224.2, text: "harus" }, { t: 225.2, text: "kupilih" }, { t: 227.0, text: "nanti?" }
+            ]}
+        ];
+
+        const groups = lyricsData.map((line, index) => {
+            const groupEl = document.createElement('div');
+            groupEl.className = `lyric-group pos-${line.pos}`;
+            groupEl.id = `group-${index}`;
+
+            const wordEls = line.words.map(w => {
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.textContent = w.text;
+                groupEl.appendChild(span);
+                return { el: span, t: w.t };
+            });
+
+            stage.appendChild(groupEl);
+            return { el: groupEl, start: line.start, end: line.end, words: wordEls, faded: false };
+        });
+
+        function syncLyrics() {
+            const currentTime = audio.currentTime;
+
+            if (audio.duration) {
+                progressBar.style.width = `${(currentTime / audio.duration) * 100}%`;
+            }
+
+            groups.forEach(group => {
+                if (currentTime >= group.start && currentTime <= group.end) {
+                    group.words.forEach(w => {
+                        if (currentTime >= w.t) {
+                            w.el.classList.add('active');
+                            w.el.classList.remove('fade-out');
+                        }
+                    });
+                    group.faded = false;
+                } else if (currentTime > group.end && !group.faded) {
+                    group.words.forEach(w => {
+                        w.el.classList.remove('active');
+                        w.el.classList.add('fade-out');
+                    });
+                    group.faded = true;
+                } else if (currentTime < group.start) {
+                    group.words.forEach(w => {
+                        w.el.classList.remove('active', 'fade-out');
+                    });
+                    group.faded = false;
+                }
+            });
+
+            requestAnimationFrame(syncLyrics);
+        }
+
+        let isStarted = false;
+
+        function startPresentation() {
+            if (isStarted) return;
+            isStarted = true;
+
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 800);
+
+            audio.play().catch(err => {
+                console.error("Audio gagal diputar:", err);
+                alert("Audio gagal diputar. Pastikan file 'for Revenge, YB, Tepe - Museum Duka (Official Music Video).mp3' ada di folder yang sama dengan file HTML ini.");
+            });
+
+            requestAnimationFrame(syncLyrics);
+        }
+
+        overlay.addEventListener('click', startPresentation);
+        overlay.addEventListener('touchstart', startPresentation);
+    </script>
+</body>
+</html>
 
