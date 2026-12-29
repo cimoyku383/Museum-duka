@@ -7,11 +7,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;600;800&display=swap');
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             background-color: #050505;
@@ -24,157 +20,155 @@
             justify-content: center;
             align-items: center;
             position: relative;
+            cursor: pointer;
         }
 
         .bg-ambient {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
-            z-index: -1;
-            opacity: 0.85;
+            z-index: 0;
         }
 
         #lyric-stage {
             position: relative;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 5, 5, 0.94);
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px;
+            z-index: 100;
+            transition: opacity 0.8s ease, filter 0.8s ease;
         }
 
-        .lyric-group {
+        #start-overlay.hidden {
+            opacity: 0;
+            filter: blur(20px);
+            pointer-events: none;
+        }
+
+        .title-intro {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .subtitle-intro {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #999;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.35; }
+            50% { opacity: 1; }
+        }
+
+        .lyric-box {
             position: absolute;
             display: flex;
-            gap: 12px;
-            opacity: 1;
-            transition: opacity 0.6s ease;
+            gap: 14px;
+            max-width: 82vw;
         }
 
-        /* Tengah: Horizontal */
         .pos-center {
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
             flex-direction: row;
             flex-wrap: wrap;
             justify-content: center;
-            align-items: center;
             text-align: center;
-            max-width: 80%;
-            font-size: 2.8rem;
+            font-size: clamp(1.8rem, 4vw, 3.4rem);
             font-weight: 600;
             letter-spacing: 2px;
         }
 
-        /* Kiri: Vertikal ke bawah */
         .pos-left {
-            left: 8%;
-            top: 50%;
+            top: 50%; left: 7%;
             transform: translateY(-50%);
             flex-direction: column;
             align-items: flex-start;
-            font-size: 2.2rem;
+            font-size: clamp(1.4rem, 2.8vw, 2.4rem);
             font-weight: 300;
-            letter-spacing: 4px;
-            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-left: 2px solid rgba(255, 255, 255, 0.18);
+            padding-left: 22px;
         }
 
-        /* Kanan: Vertikal ke bawah */
         .pos-right {
-            right: 8%;
-            top: 50%;
+            top: 50%; right: 7%;
             transform: translateY(-50%);
             flex-direction: column;
             align-items: flex-end;
-            text-align: right;
-            font-size: 2.2rem;
+            font-size: clamp(1.4rem, 2.8vw, 2.4rem);
             font-weight: 300;
-            letter-spacing: 4px;
-            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-right: 2px solid rgba(255, 255, 255, 0.18);
+            padding-right: 22px;
+            text-align: right;
         }
 
-        /* Efek Kata Blur & Fade */
         .word {
             display: inline-block;
             opacity: 0;
-            filter: blur(18px);
-            transform: scale(0.95) translateY(10px);
-            transition: opacity 0.5s ease-out, filter 0.5s ease-out, transform 0.5s ease-out;
-            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            filter: blur(16px);
+            transform: translateY(15px) scale(0.95);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
         }
 
         .word.active {
             opacity: 1;
             filter: blur(0px);
-            transform: scale(1) translateY(0px);
+            transform: translateY(0) scale(1);
         }
 
         .word.fade-out {
             opacity: 0;
-            filter: blur(12px);
-            transform: scale(1.05);
-            transition: opacity 0.8s ease-in, filter 0.8s ease-in, transform 0.8s ease-in;
-        }
-
-        /* Overlay Awal (Pasti bisa diklik) */
-        #start-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.94);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            cursor: pointer;
-            transition: opacity 0.8s ease;
-            user-select: none;
-        }
-
-        #start-overlay h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 2.6rem;
-            letter-spacing: 8px;
-            margin-bottom: 12px;
-        }
-
-        #start-overlay p {
-            font-size: 0.95rem;
-            color: #aaa;
-            letter-spacing: 2px;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
+            filter: blur(18px);
+            transform: translateY(-10px) scale(1.05);
         }
 
         #progress-bar {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            height: 3px;
+            bottom: 0; left: 0;
+            height: 2px;
             background: rgba(255, 255, 255, 0.5);
             width: 0%;
-            z-index: 50;
+            z-index: 10;
         }
     </style>
 </head>
 <body>
 
     <div class="bg-ambient"></div>
+
+    <div id="start-overlay">
+        <div class="title-intro">Museum Duka</div>
+        <div class="subtitle-intro">Klik di mana saja untuk memulai</div>
+    </div>
+
     <div id="lyric-stage"></div>
     <div id="progress-bar"></div>
 
-    <div id="start-overlay">
-        <h1>MUSEUM DUKA</h1>
-        <p>Klik di mana saja untuk memulai</p>
-    </div>
-
-    <!-- Nama file MP3 disesuaikan langsung dengan file kamu -->
-    <audio id="bg-audio" preload="auto">
-        <source src="for Revenge, YB, Tepe - Museum Duka (Official Music Video).mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bg-audio" src="museum-duka.mp3" preload="auto"></audio>
 
     <script>
         const audio = document.getElementById('bg-audio');
@@ -233,78 +227,59 @@
             { time: 188.4, duration: 6.5, pos: 'center', step: 260, text: "Rumah mana yang harus kupilih nanti?" }
         ];
 
-        const groups = lyricsData.map((line, index) => {
-            const groupEl = document.createElement('div');
-            groupEl.className = `lyric-group pos-${line.pos}`;
-            groupEl.id = `group-${index}`;
+        let isStarted = false;
+        let activeIndexes = new Set();
 
-            const wordEls = line.words.map(w => {
+        function renderLyricLine(item) {
+            const box = document.createElement('div');
+            box.className = `lyric-box pos-${item.pos}`;
+
+            const words = item.text.split(' ').map(w => {
                 const span = document.createElement('span');
                 span.className = 'word';
-                span.textContent = w.text;
-                groupEl.appendChild(span);
-                return { el: span, t: w.t };
+                span.textContent = w;
+                box.appendChild(span);
+                return span;
             });
 
-            stage.appendChild(groupEl);
-            return { el: groupEl, start: line.start, end: line.end, words: wordEls, faded: false };
-        });
+            stage.appendChild(box);
 
-        function syncLyrics() {
-            const currentTime = audio.currentTime;
-
-            if (audio.duration) {
-                progressBar.style.width = `${(currentTime / audio.duration) * 100}%`;
-            }
-
-            groups.forEach(group => {
-                if (currentTime >= group.start && currentTime <= group.end) {
-                    group.words.forEach(w => {
-                        if (currentTime >= w.t) {
-                            w.el.classList.add('active');
-                            w.el.classList.remove('fade-out');
-                        }
-                    });
-                    group.faded = false;
-                } else if (currentTime > group.end && !group.faded) {
-                    group.words.forEach(w => {
-                        w.el.classList.remove('active');
-                        w.el.classList.add('fade-out');
-                    });
-                    group.faded = true;
-                } else if (currentTime < group.start) {
-                    group.words.forEach(w => {
-                        w.el.classList.remove('active', 'fade-out');
-                    });
-                    group.faded = false;
-                }
+            words.forEach((el, idx) => {
+                setTimeout(() => el.classList.add('active'), idx * item.step);
             });
 
-            requestAnimationFrame(syncLyrics);
+            setTimeout(() => {
+                words.forEach((el, idx) => {
+                    setTimeout(() => {
+                        el.classList.remove('active');
+                        el.classList.add('fade-out');
+                    }, idx * 70);
+                });
+                setTimeout(() => box.remove(), (words.length * 70) + 700);
+            }, item.duration * 1000);
         }
-
-        let isStarted = false;
 
         function startPresentation() {
             if (isStarted) return;
             isStarted = true;
-
-            overlay.style.opacity = '0';
-            setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 800);
-
-            audio.play().catch(err => {
-                console.error("Audio gagal diputar:", err);
-                alert("Audio gagal diputar. Pastikan file 'for Revenge, YB, Tepe - Museum Duka (Official Music Video).mp3' ada di folder yang sama dengan file HTML ini.");
-            });
-
-            requestAnimationFrame(syncLyrics);
+            overlay.classList.add('hidden');
+            audio.play().catch(err => console.warn(err));
         }
 
-        overlay.addEventListener('click', startPresentation);
-        overlay.addEventListener('touchstart', startPresentation);
+        audio.addEventListener('timeupdate', () => {
+            const t = audio.currentTime;
+            if (audio.duration) {
+                progressBar.style.width = `${(t / audio.duration) * 100}%`;
+            }
+            lyricsData.forEach((item, idx) => {
+                if (t >= item.time && !activeIndexes.has(idx)) {
+                    activeIndexes.add(idx);
+                    renderLyricLine(item);
+                }
+            });
+        });
+
+        document.body.addEventListener('click', startPresentation);
     </script>
 </body>
 </html>
-
