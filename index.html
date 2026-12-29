@@ -183,128 +183,54 @@
         const progressBar = document.getElementById('progress-bar');
 
         const lyricsData = [
-            { pos: "left", start: 23.0, end: 26.8, words: [
-                { t: 23.0, text: "Di" }, { t: 23.4, text: "tengah" }, { t: 24.5, text: "riuh" }
-            ]},
-            { pos: "right", start: 26.9, end: 33.0, words: [
-                { t: 27.0, text: "Di" }, { t: 27.4, text: "sela" }, { t: 28.1, text: "gegap" }, 
-                { t: 28.9, text: "gempita" }, { t: 30.1, text: "yang" }, { t: 30.8, text: "beradu" }
-            ]},
-            { pos: "center", start: 33.5, end: 41.5, words: [
-                { t: 33.6, text: "Dan" }, { t: 34.2, text: "ingar" }, { t: 35.1, text: "bingar" }, 
-                { t: 36.2, text: "yang" }, { t: 36.8, text: "tak" }, { t: 37.3, text: "lekas" }, 
-                { t: 38.4, text: "meredup" }
-            ]},
-            { pos: "left", start: 42.0, end: 45.2, words: [
-                { t: 42.1, text: "Terulang" }, { t: 43.3, text: "lagi" }
-            ]},
-            { pos: "right", start: 45.4, end: 48.8, words: [
-                { t: 45.5, text: "Kudengar" }, { t: 46.8, text: "lagi" }
-            ]},
-            { pos: "center", start: 49.0, end: 56.5, words: [
-                { t: 49.1, text: "Nama" }, { t: 49.8, text: "yang" }, { t: 50.4, text: "kuyakini" }, 
-                { t: 52.0, text: "menunggu" }
-            ]},
-            { pos: "left", start: 57.0, end: 61.5, words: [
-                { t: 57.1, text: "Meski" }, { t: 57.8, text: "takkan" }, { t: 58.6, text: "terjawab" }
-            ]},
-            { pos: "right", start: 61.8, end: 66.2, words: [
-                { t: 61.9, text: "Kalimat" }, { t: 62.7, text: "yang" }, { t: 63.2, text: "belum" }, 
-                { t: 64.0, text: "lengkap" }
-            ]},
-            { pos: "center", start: 66.5, end: 70.5, words: [
-                { t: 66.6, text: "Ini" }, { t: 67.2, text: "terlalu" }, { t: 68.1, text: "cepat" }
-            ]},
-            { pos: "center", start: 70.8, end: 76.5, words: [
-                { t: 70.9, text: "Aku" }, { t: 71.6, text: "tak" }, { t: 72.1, text: "pernah" }, 
-                { t: 73.1, text: "siap" }
-            ]},
-            // REFF 1
-            { pos: "center", start: 77.5, end: 84.0, words: [
-                { t: 77.6, text: "Jika" }, { t: 78.3, text: "tak" }, { t: 78.9, text: "bisa" }, 
-                { t: 79.8, text: "mati" }
-            ]},
-            { pos: "left", start: 84.2, end: 90.0, words: [
-                { t: 84.3, text: "Tetap" }, { t: 85.1, text: "duka" }, { t: 85.9, text: "yang" }, 
-                { t: 86.4, text: "akan" }, { t: 87.2, text: "kupilih" }
-            ]},
-            { pos: "right", start: 90.2, end: 96.5, words: [
-                { t: 90.3, text: "Jika" }, { t: 91.1, text: "hidup" }, { t: 92.0, text: "tersangkal" }, 
-                { t: 93.4, text: "mati" }
-            ]},
-            { pos: "center", start: 96.8, end: 105.0, words: [
-                { t: 96.9, text: "Rumah" }, { t: 97.6, text: "mana" }, { t: 98.4, text: "yang" }, 
-                { t: 99.0, text: "harus" }, { t: 99.8, text: "kutempati" }, { t: 101.5, text: "lagi?" }
-            ]},
-            // VERSE 2
-            { pos: "left", start: 118.0, end: 123.5, words: [
-                { t: 118.1, text: "Katanya" }, { t: 119.0, text: "waktu" }, { t: 119.8, text: "kan" }, 
-                { t: 120.3, text: "menyembuhkan" }
-            ]},
-            { pos: "right", start: 123.8, end: 130.5, words: [
-                { t: 123.9, text: "Dan" }, { t: 124.5, text: "tak" }, { t: 125.0, text: "ada" }, 
-                { t: 125.6, text: "yang" }, { t: 126.1, text: "sukar" }, { t: 127.0, text: "di" }, 
-                { t: 127.5, text: "luar" }, { t: 128.2, text: "batasan" }
-            ]},
-            { pos: "center", start: 131.0, end: 135.5, words: [
-                { t: 131.1, text: "Ini" }, { t: 131.8, text: "terlalu" }, { t: 132.8, text: "cepat" }
-            ]},
-            { pos: "center", start: 135.8, end: 141.5, words: [
-                { t: 135.9, text: "Aku" }, { t: 136.6, text: "takkan" }, { t: 137.4, text: "pernah" }, 
-                { t: 138.4, text: "siap" }
-            ]},
-            // REFF 2
-            { pos: "center", start: 142.0, end: 148.0, words: [
-                { t: 142.1, text: "Jika" }, { t: 142.8, text: "tak" }, { t: 143.4, text: "bisa" }, 
-                { t: 144.3, text: "mati" }
-            ]},
-            { pos: "left", start: 148.2, end: 154.0, words: [
-                { t: 148.3, text: "Tetap" }, { t: 149.1, text: "duka" }, { t: 149.9, text: "yang" }, 
-                { t: 150.4, text: "akan" }, { t: 151.2, text: "kupilih" }
-            ]},
-            { pos: "right", start: 154.2, end: 160.5, words: [
-                { t: 154.3, text: "Jika" }, { t: 155.1, text: "hidup" }, { t: 156.0, text: "tersangkal" }, 
-                { t: 157.4, text: "mati" }
-            ]},
-            { pos: "center", start: 160.8, end: 166.5, words: [
-                { t: 160.9, text: "Rumah" }, { t: 161.6, text: "mana" }, { t: 162.4, text: "yang" }, 
-                { t: 163.0, text: "harus" }, { t: 163.8, text: "kutempati?" }
-            ]},
-            // BRIDGE
-            { pos: "left", start: 167.0, end: 170.5, words: [
-                { t: 167.1, text: "Jika" }, { t: 167.8, text: "tak" }, { t: 168.4, text: "bisa" }
-            ]},
-            { pos: "right", start: 170.8, end: 174.5, words: [
-                { t: 170.9, text: "Mungkin" }, { t: 171.7, text: "tak" }, { t: 172.3, text: "bisa" }
-            ]},
-            { pos: "center", start: 174.8, end: 185.0, words: [
-                { t: 174.9, text: "Kan" }, { t: 175.6, text: "kujalani" }, { t: 176.8, text: "dengan" }, 
-                { t: 177.9, text: "jiwa" }, { t: 179.4, text: "yang" }, { t: 180.5, text: "mati" }
-            ]},
-            { pos: "left", start: 186.0, end: 193.0, words: [
-                { t: 186.1, text: "Bergegas" }, { t: 187.8, text: "kukembali" }
-            ]},
-            { pos: "right", start: 193.5, end: 201.0, words: [
-                { t: 193.6, text: "Pusara" }, { t: 195.2, text: "yang" }, { t: 196.2, text: "kau" }, 
-                { t: 197.4, text: "huni" }
-            ]},
-            // OUTRO REFF
-            { pos: "center", start: 202.0, end: 208.5, words: [
-                { t: 202.1, text: "Jika" }, { t: 202.9, text: "tak" }, { t: 203.6, text: "bisa" }, 
-                { t: 204.6, text: "mati" }
-            ]},
-            { pos: "left", start: 208.8, end: 215.0, words: [
-                { t: 208.9, text: "Tetap" }, { t: 209.7, text: "duka" }, { t: 210.5, text: "yang" }, 
-                { t: 211.1, text: "akan" }, { t: 212.0, text: "kupilih" }
-            ]},
-            { pos: "right", start: 215.2, end: 221.5, words: [
-                { t: 215.3, text: "Jika" }, { t: 216.1, text: "hidup" }, { t: 217.0, text: "tersangkal" }, 
-                { t: 218.4, text: "mati" }
-            ]},
-            { pos: "center", start: 221.8, end: 233.0, words: [
-                { t: 221.9, text: "Rumah" }, { t: 222.7, text: "mana" }, { t: 223.5, text: "yang" }, 
-                { t: 224.2, text: "harus" }, { t: 225.2, text: "kupilih" }, { t: 227.0, text: "nanti?" }
-            ]}
+            // Verse 1
+            { time: 16.2, duration: 3.5, pos: 'left',   step: 280, text: "Di tengah riuh" },
+            { time: 20.2, duration: 5.0, pos: 'right',  step: 260, text: "Di sela gegap gempita yang beradu" },
+            { time: 25.7, duration: 5.5, pos: 'center', step: 240, text: "Dan ingar bingar yang tak lekas meredup" },
+
+            // Verse 2
+            { time: 33.2, duration: 3.0, pos: 'left',   step: 280, text: "Terulang lagi" },
+            { time: 36.7, duration: 3.0, pos: 'right',  step: 280, text: "Kudengar lagi" },
+            { time: 40.2, duration: 4.5, pos: 'center', step: 260, text: "Nama yang kuyakini menunggu" },
+
+            // Pre-Chorus 1
+            { time: 46.2, duration: 3.5, pos: 'left',   step: 240, text: "Meski takkan terjawab" },
+            { time: 50.2, duration: 3.5, pos: 'right',  step: 240, text: "Kalimat yang belum lengkap" },
+            { time: 54.2, duration: 3.2, pos: 'center', step: 220, text: "Ini terlalu cepat" },
+            { time: 57.7, duration: 3.5, pos: 'center', step: 220, text: "Aku tak pernah siap" },
+
+            // Chorus 1
+            { time: 63.2, duration: 4.0, pos: 'center', step: 250, text: "Jika tak bisa mati" },
+            { time: 67.7, duration: 4.5, pos: 'left',   step: 220, text: "Tetap duka yang akan kupilih" },
+            { time: 72.7, duration: 4.5, pos: 'right',  step: 240, text: "Jika hidup tersangkal mati" },
+            { time: 77.7, duration: 5.5, pos: 'center', step: 220, text: "Rumah mana yang harus kutempati lagi?" },
+
+            // Verse 3
+            { time: 92.2, duration: 4.8, pos: 'left',   step: 250, text: "Katanya waktu kan menyembuhkan" },
+            { time: 97.7, duration: 5.0, pos: 'right',  step: 220, text: "Dan tak ada yang sukar di luar batasan" },
+            { time: 103.2, duration: 3.2, pos: 'center', step: 220, text: "Ini terlalu cepat" },
+            { time: 106.7, duration: 3.8, pos: 'center', step: 220, text: "Aku takkan pernah siap" },
+
+            // Chorus 2
+            { time: 112.2, duration: 4.0, pos: 'center', step: 240, text: "Jika tak bisa mati" },
+            { time: 116.7, duration: 4.2, pos: 'left',   step: 220, text: "Tetap duka yang akan kupilih" },
+            { time: 121.7, duration: 4.2, pos: 'right',  step: 230, text: "Jika hidup tersangkal mati" },
+            { time: 126.7, duration: 4.8, pos: 'center', step: 220, text: "Rumah mana yang harus kutempati?" },
+
+            // Bridge
+            { time: 132.7, duration: 3.0, pos: 'left',   step: 250, text: "Jika tak bisa" },
+            { time: 136.2, duration: 3.0, pos: 'right',  step: 250, text: "Mungkin tak bisa" },
+            { time: 139.7, duration: 5.5, pos: 'center', step: 260, text: "Kan kujalani dengan jiwa yang mati" },
+
+            // Interlude Vocal
+            { time: 156.2, duration: 4.5, pos: 'left',   step: 350, text: "Bergegas kukembali" },
+            { time: 162.2, duration: 4.8, pos: 'right',  step: 350, text: "Pusara yang kau huni" },
+
+            // Final Chorus
+            { time: 173.2, duration: 4.2, pos: 'center', step: 260, text: "Jika tak bisa mati" },
+            { time: 178.0, duration: 4.5, pos: 'left',   step: 240, text: "Tetap duka yang akan kupilih" },
+            { time: 183.2, duration: 4.5, pos: 'right',  step: 240, text: "Jika hidup tersangkal mati" },
+            { time: 188.4, duration: 6.5, pos: 'center', step: 260, text: "Rumah mana yang harus kupilih nanti?" }
         ];
 
         const groups = lyricsData.map((line, index) => {
